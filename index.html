@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tran Cong Tai (Bryan Tran) — Performance Marketing Manager</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+  :root{
+    /* 70 - 30 - 10 palette */
+    --bg:#FAFAFA;              /* 70% */
+    --surface:#FFFFFF;
+    --text:#111827;            /* 30% */
+    --text-muted:#6B7280;
+    --border:#E7E7EA;
+
+    --accent-primary:#667894;      /* 10% — buttons & timeline visualization */
+    --accent-primary-dark:#55647C;
+    --accent-primary-soft:rgba(102,120,148,0.12);
+
+    --accent-secondary:#758598;    /* 10% — active tabs, checkmarks, links */
+    --accent-secondary-soft:rgba(117,133,152,0.12);
+
+    --shadow:0 4px 14px rgba(17,24,39,0.06);
+    --shadow-hover:0 14px 30px rgba(17,24,39,0.12);
+    --radius:14px;
+    --max-width:960px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Google Sans Flex','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  ul{margin:0; padding:0; list-style:none;}
+  strong{font-weight:700;}
+
+  .wrap{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- STICKY HEADER ---------- */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(250,250,250,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:16px 24px;
+    flex-wrap:wrap;
+  }
+
+  .identity{
+    display:flex;
+    flex-direction:column;
+    line-height:1.25;
+  }
+
+  .identity .name{
+    font-size:1.05rem;
+    font-weight:700;
+    letter-spacing:0.01em;
+  }
+
+  .identity .role{
+    font-size:0.82rem;
+    color:var(--text-muted);
+    font-weight:500;
+  }
+
+  .tabs{
+    display:flex;
+    gap:4px;
+    background:#F0F0F1;
+    padding:4px;
+    border-radius:999px;
+  }
+
+  .tab-btn{
+    border:none;
+    background:transparent;
+    padding:9px 20px;
+    font-size:0.9rem;
+    font-weight:600;
+    font-family:inherit;
+    color:var(--text-muted);
+    border-radius:999px;
+    cursor:pointer;
+    transition:background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+
+  .tab-btn.active{
+    background:var(--accent-secondary);
+    color:#fff;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:10px 20px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.88rem;
+    border:1.5px solid var(--accent-primary);
+    cursor:pointer;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+
+  .btn-accent{
+    background:var(--accent-primary);
+    color:#fff;
+  }
+
+  .btn-accent:hover{
+    background:var(--accent-primary-dark);
+    border-color:var(--accent-primary-dark);
+    transform:translateY(-1px);
+    box-shadow:var(--shadow-hover);
+  }
+
+  /* ---------- MAIN / SECTIONS ---------- */
+  main{
+    padding:56px 0 100px;
+  }
+
+  .fade-in{
+    animation:fadeIn .45s ease both;
+  }
+
+  @keyframes fadeIn{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .hidden{ display:none !important; }
+
+  section{
+    margin-bottom:80px;
+  }
+
+  .section-label{
+    display:inline-block;
+    font-size:0.75rem;
+    font-weight:700;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent-primary);
+    margin-bottom:12px;
+  }
+
+  .section-title{
+    font-size:1.6rem;
+    font-weight:700;
+    margin:0 0 28px;
+    letter-spacing:-0.01em;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding-top:24px;
+    display:grid;
+    grid-template-columns:minmax(220px,300px) 1fr;
+    gap:48px;
+    align-items:center;
+  }
+
+  .hero-visual{
+    position:relative;
+    aspect-ratio:4/5;
+  }
+
+  .hero-photo{
+    position:relative;
+    z-index:1;
+    width:100%;
+    height:100%;
+    transform:translate(-14px,-14px);
+    border-radius:16px 46% 46% 16px;
+    overflow:hidden;
+    background:var(--surface);
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .hero-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  .hero-text h1{
+    font-size:clamp(2rem, 4.6vw, 3rem);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    line-height:1.14;
+    margin:0 0 28px;
+  }
+
+  .contact-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px 28px;
+  }
+
+  .contact-list li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:0.95rem;
+    color:var(--text-muted);
+  }
+
+  .contact-list a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    transition:color .2s ease;
+  }
+
+  .contact-list a:hover{
+    color:var(--accent-secondary);
+  }
+
+  .contact-list i{
+    color:var(--accent-primary);
+    font-size:1rem;
+    width:18px;
+    text-align:center;
+  }
+
+  /* ---------- ABOUT ME (standalone) ---------- */
+  .about-text p{
+    font-size:0.97rem;
+    color:var(--text);
+    margin:0 0 16px;
+    line-height:1.75;
+    max-width:760px;
+  }
+
+  .about-text p:last-child{ margin-bottom:0; }
+
+  /* ---------- SKILLS & STRENGTHS (2 columns, 5.5 : 4.5) ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:5.5fr 4.5fr;
+    gap:0;
+  }
+
+  .skills-col{
+    padding:0 32px;
+  }
+
+  .skills-col:first-child{ padding-left:0; }
+  .skills-col:last-child{ padding-right:0; }
+
+  .skills-col + .skills-col{
+    border-left:1px solid var(--accent-primary);
+  }
+
+  .skills-col h3{
+    font-size:1.05rem;
+    font-weight:700;
+    margin:0 0 18px;
+  }
+
+  .check-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid var(--border);
+    font-size:0.92rem;
+  }
+
+  .check-list li:last-child{ border-bottom:none; }
+
+  .check-list i{
+    color:var(--accent-secondary);
+    margin-top:3px;
+    font-size:1rem;
+    flex-shrink:0;
+  }
+
+  /* ---------- PROFESSIONAL EXPERIENCE ---------- */
+  .timeline-v2{
+    position:relative;
+  }
+
+  .timeline-v2::before{
+    content:"";
+    position:absolute;
+    left:26%;
+    top:28px;
+    bottom:28px;
+    width:2px;
+    background:var(--accent-primary);
+    opacity:0.35;
+  }
+
+  .job-entry{
+    display:grid;
+    grid-template-columns:25% 2% 73%;
+    gap:0;
+    margin-bottom:48px;
+    align-items:start;
+  }
+
+  .job-entry:last-child{ margin-bottom:0; }
+
+  .job-left{
+    position:relative;
+    padding-right:14px;
+  }
+
+  .job-line{
+    position:relative;
+  }
+
+  .job-line::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    top:28px;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:var(--accent-primary);
+    border:3px solid var(--bg);
+    box-shadow:0 0 0 2px var(--accent-primary);
+    transform:translate(-50%,-50%);
+    z-index:1;
+  }
+
+  .logo-badge{
+    width:56px;
+    height:56px;
+    border-radius:14px;
+    background:var(--surface);
+    border:1px solid rgba(102,120,148,0.28);
+    color:var(--accent-primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    padding:7px;
+    font-weight:700;
+    font-size:0.9rem;
+    letter-spacing:0.02em;
+    margin-bottom:14px;
+  }
+
+  .logo-badge i{ font-size:1.3rem; }
+
+  .logo-badge img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+
+  .company-name{
+    font-size:0.98rem;
+    font-weight:700;
+    margin:0 0 4px;
+    line-height:1.35;
+  }
+
+  .company-sub{
+    font-size:0.8rem;
+    font-style:italic;
+    color:var(--text-muted);
+    margin:0;
+    line-height:1.5;
+  }
+
+  .job-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px 26px;
+    margin-left:14px;
+    box-shadow:var(--shadow);
+    transition:box-shadow .3s ease-in-out, transform .3s ease-in-out;
+  }
+
+  .job-card:hover{
+    box-shadow:var(--shadow-hover);
+    transform:translateY(-4px);
+  }
+
+  .job-date{
+    font-size:0.78rem;
+    font-weight:700;
+    color:var(--accent-primary);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+
+  .job-card h4{
+    font-size:1.05rem;
+    font-weight:700;
+    margin:0 0 14px;
+  }
+
+  .job-card ul{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .job-card li{
+    font-size:0.92rem;
+    color:var(--text);
+    position:relative;
+    padding-left:16px;
+  }
+
+  .job-card li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:9px;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--accent-primary);
+    opacity:0.55;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+
+  .edu-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    box-shadow:var(--shadow);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+
+  .edu-card:hover{
+    transform:translateY(-3px);
+    box-shadow:var(--shadow-hover);
+  }
+
+  .edu-card .edu-date{
+    font-size:0.78rem;
+    font-weight:700;
+    color:var(--accent-primary);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    margin-bottom:8px;
+  }
+
+  .edu-card h3{
+    font-size:1rem;
+    font-weight:700;
+    margin:0 0 6px;
+  }
+
+  .edu-card p{
+    margin:0;
+    font-size:0.9rem;
+    color:var(--text-muted);
+  }
+
+  /* ---------- PORTFOLIO TAB ---------- */
+  .portfolio-intro{
+    margin-bottom:48px;
+  }
+
+  .portfolio-title{
+    font-size:clamp(1.9rem, 4vw, 2.6rem);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    line-height:1.15;
+    margin:0;
+  }
+
+  .portfolio-section{
+    margin-bottom:56px;
+  }
+
+  .section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:20px;
+  }
+
+  .section-head .section-title{
+    margin:0;
+  }
+
+  .scroll-nav{
+    display:flex;
+    gap:8px;
+    flex-shrink:0;
+  }
+
+  .scroll-arrow{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid var(--border);
+    background:var(--surface);
+    color:var(--accent-primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    font-size:0.85rem;
+    transition:background .2s ease, color .2s ease, transform .15s ease;
+  }
+
+  .scroll-arrow:hover{
+    background:var(--accent-primary);
+    color:#fff;
+  }
+
+  .scroll-arrow:active{
+    transform:scale(0.92);
+  }
+
+  .scroll-arrow:disabled{
+    opacity:0.35;
+    cursor:default;
+  }
+
+  .scroll-arrow:disabled:hover{
+    background:var(--surface);
+    color:var(--accent-primary);
+  }
+
+  .scroll-row{
+    display:flex;
+    gap:24px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:4px 4px 20px 4px;
+    margin:0 -4px;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .scroll-row::-webkit-scrollbar{ height:8px; }
+  .scroll-row::-webkit-scrollbar-track{ background:transparent; }
+  .scroll-row::-webkit-scrollbar-thumb{ background:var(--accent-primary-soft); border-radius:8px; }
+
+  .portfolio-card{
+    flex:0 0 340px;
+    scroll-snap-align:start;
+    align-self:flex-start;
+    background:var(--surface);
+    border-radius:24px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    padding:28px 26px;
+    transition:all .3s ease;
+  }
+
+  .portfolio-card.card-wide{
+    flex:0 0 408px;
+  }
+
+  .portfolio-card.card-xwide{
+    flex:0 0 510px;
+  }
+
+  .portfolio-card:hover{
+    background:var(--accent-primary);
+  }
+
+  .portfolio-card:hover .card-title,
+  .portfolio-card:hover .entry-company,
+  .portfolio-card:hover .entry-role,
+  .portfolio-card:hover .entry-context{
+    color:#fff;
+  }
+
+  .portfolio-card:hover .entry,
+  .portfolio-card:hover .entry-static{
+    border-top-color:rgba(255,255,255,0.25);
+  }
+
+  .portfolio-card:hover .image-placeholder{
+    border-color:rgba(255,255,255,0.55);
+    color:#fff;
+  }
+
+  .card-title{
+    font-size:1.05rem;
+    font-weight:700;
+    margin:0 0 18px;
+  }
+
+  .entry, .entry-static{
+    padding:16px 0;
+    border-top:1px solid var(--border);
+    transition:border-color .3s ease;
+  }
+
+  .entry:first-of-type, .entry-static:first-of-type{
+    border-top:none;
+    padding-top:0;
+  }
+
+  .entry-company{
+    font-size:0.95rem;
+    font-weight:700;
+    margin:0 0 6px;
+  }
+
+  .entry-role{
+    font-weight:500;
+    font-size:0.82rem;
+  }
+
+  .entry-context{
+    font-size:0.88rem;
+    color:var(--text-muted);
+    line-height:1.65;
+    margin:0 0 14px;
+  }
+
+  .entry-static .entry-context{ margin-bottom:0; }
+
+  .entry-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.82rem;
+    font-weight:600;
+    color:var(--accent-secondary);
+    text-decoration:underline;
+    text-decoration-color:transparent;
+    transition:color .2s ease, text-decoration-color .2s ease;
+    margin-bottom:14px;
+  }
+
+  .entry-link:hover{
+    text-decoration-color:currentColor;
+  }
+
+  .portfolio-card:hover .entry-link{
+    color:#fff;
+  }
+
+  .see-more-btn{
+    border:none;
+    border-radius:50px;
+    background:var(--accent-primary-dark);
+    color:#fff;
+    font-size:0.8rem;
+    font-weight:600;
+    padding:8px 18px;
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+
+  .see-more-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 8px 16px rgba(0,0,0,0.18);
+  }
+
+  .see-more-btn i{
+    font-size:0.72rem;
+    transition:transform .3s ease;
+  }
+
+  .see-more-btn.active i{
+    transform:rotate(180deg);
+  }
+
+  .image-wrapper{
+    max-height:0;
+    overflow:hidden;
+    display:flex;
+    gap:10px;
+    transition:max-height .4s ease, margin-top .4s ease;
+    margin-top:0;
+  }
+
+  .image-wrapper.show-image{
+    max-height:230px;
+    margin-top:14px;
+  }
+
+  .image-placeholder{
+    flex:1;
+    min-height:160px;
+    border:1.5px dashed rgba(102,120,148,0.4);
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color:var(--accent-primary);
+    font-size:0.78rem;
+    font-weight:600;
+    transition:border-color .3s ease, color .3s ease;
+  }
+
+  .image-placeholder i{
+    font-size:1.6rem;
+    opacity:.7;
+  }
+
+  .image-placeholder.has-image{
+    border-style:solid;
+    border-color:var(--border);
+    background:var(--surface);
+    padding:6px;
+  }
+
+  .image-placeholder.has-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    border-radius:10px;
+    cursor:zoom-in;
+  }
+
+  .image-carousel{
+    position:relative;
+    width:100%;
+    display:flex;
+    align-items:center;
+  }
+
+  .image-carousel .image-placeholder{
+    display:none;
+    width:100%;
+  }
+
+  .image-carousel .image-placeholder.slide-active{
+    display:flex;
+  }
+
+  .img-nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    border:none;
+    background:rgba(17,24,39,0.55);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:2;
+    font-size:0.72rem;
+    transition:background .2s ease;
+  }
+
+  .img-nav:hover{
+    background:rgba(17,24,39,0.8);
+  }
+
+  .img-nav.img-prev{ left:6px; }
+  .img-nav.img-next{ right:6px; }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(17,24,39,0.75);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:999;
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .25s ease;
+  }
+
+  .lightbox.open{
+    opacity:1;
+    visibility:visible;
+  }
+
+  .lightbox-inner{
+    position:relative;
+    width:50vw;
+    height:50vh;
+    background:#fff;
+    border-radius:16px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 24px 60px rgba(0,0,0,0.35);
+  }
+
+  .lightbox-inner img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+    border-radius:10px;
+  }
+
+  .lightbox-close{
+    position:absolute;
+    top:-16px;
+    right:-16px;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:none;
+    background:var(--surface);
+    color:var(--text);
+    font-size:1.2rem;
+    line-height:1;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,0.2);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:820px){
+    .hero{
+      grid-template-columns:1fr;
+      gap:32px;
+    }
+    .hero-visual{
+      max-width:260px;
+      margin:0 auto;
+    }
+  }
+
+  @media (max-width:720px){
+    .header-inner{
+      justify-content:center;
+      text-align:center;
+    }
+    .identity{ align-items:center; }
+
+    .skills-grid{
+      grid-template-columns:1fr;
+      gap:28px;
+    }
+    .skills-col{ padding:0; }
+    .skills-col + .skills-col{
+      border-left:none;
+      border-top:1px solid var(--accent-primary);
+      padding-top:24px;
+    }
+
+    .edu-grid{ grid-template-columns:1fr; }
+
+    .job-entry{
+      grid-template-columns:1fr;
+      gap:16px;
+    }
+    .timeline-v2::before{ display:none; }
+    .job-line{ display:none; }
+    .job-left{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding-right:0;
+    }
+    .logo-badge{ margin-bottom:0; flex-shrink:0; }
+    .job-card{ margin-left:0; }
+
+    .portfolio-card{ flex:0 0 270px; padding:22px 20px; }
+    .portfolio-card.card-wide{ flex:0 0 324px; }
+    .portfolio-card.card-xwide{ flex:0 0 405px; }
+    .scroll-row{ gap:16px; }
+    .section-head{ flex-wrap:wrap; }
+
+    .lightbox-inner{ width:85vw; height:60vh; }
+  }
+
+  @media (max-width:480px){
+    .wrap{ padding:0 16px; }
+    .header-inner{ padding:14px 16px; }
+    .tabs{ order:3; width:100%; justify-content:center; }
+    .btn{ order:2; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="identity">
+      <span class="name">TRAN CONG TAI (BRYAN TRAN)</span>
+      <span class="role">Performance Marketing Manager</span>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="CV sections">
+      <button class="tab-btn active" data-tab="about" role="tab" aria-selected="true">About me</button>
+      <button class="tab-btn" data-tab="portfolio" role="tab" aria-selected="false">My portfolio</button>
+    </nav>
+
+
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== ABOUT ME TAB ===================== -->
+  <section id="tab-about" class="tab-panel fade-in">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="profile-photo.jpg" alt="Tran Cong Tai (Bryan Tran) portrait">
+        </div>
+      </div>
+
+      <div class="hero-text">
+        <h1>Data-Driven Performance Marketing Manager</h1>
+        <ul class="contact-list">
+          <li><a href="tel:+84343080794"><i class="fa-solid fa-phone"></i>+84 343 080794</a></li>
+          <li><a href="mailto:Tai.tran8794@gmail.com"><i class="fa-solid fa-envelope"></i>Tai.tran8794@gmail.com</a></li>
+          <li><i class="fa-solid fa-language"></i>English, Vietnamese</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ABOUT ME -->
+    <section class="about-text">
+ 	<p></p>
+      <h2 class="section-title">About me</h2>
+      <p>Hi, I'm Tai Tran (Bryan).</p>
+      <p>With over 9 years of experience in Digital Marketing, I bring a strong, data-driven mindset to the table. I am passionate about continuous learning, and integrating AI into my daily workflow has been a major step forward for me over the past two years - from shaping high level strategies to writing scripts for operational automation.</p>
+      <p>A few milestones I am particularly proud of include managing annual budgets exceeding $5M and leading high-performing teams of up to 15 members. I take a proactive approach with a solid C-level operational mindset, and I am always excited to connect and drive impactful results together.</p>
+    </section>
+
+    <!-- SKILLS & STRENGTHS -->
+    <section>
+      <h2 class="section-title">Skills & Strengths</h2>
+
+      <div class="skills-grid">
+        <div class="skills-col">
+          <h3>Core Skills</h3>
+          <ul class="check-list">
+            <li><i class="fa-solid fa-circle-check"></i>Project Management & Planning</li>
+            <li><i class="fa-solid fa-circle-check"></i>Media Buying & Omnichannel Strategy</li>
+            <li><i class="fa-solid fa-circle-check"></i>Advanced Report & Data Analysis</li>
+            <li><i class="fa-solid fa-circle-check"></i>Cross-functional Communication</li>
+          </ul>
+        </div>
+
+        <div class="skills-col">
+          <h3>Key Strengths</h3>
+          <ul class="check-list">
+            <li><i class="fa-solid fa-circle-check"></i>Logical & data-driven thinking</li>
+            <li><i class="fa-solid fa-circle-check"></i>Able to work under pressure & learn quickly</li>
+            <li><i class="fa-solid fa-circle-check"></i>Careful and responsible</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE -->
+    <section>
+
+      <h2 class="section-title">My Experience</h2>
+
+      <div class="timeline-v2">
+
+        <!-- Job 1 -->
+        <div class="job-entry">
+          <div class="job-left">
+            <div class="logo-badge"><img src="Traveloka.jpeg" alt="Traveloka logo"></div>
+            <h3 class="company-name">Traveloka</h3>
+            <p class="company-sub">Traveloka is Southeast Asia's leading all-in-one travel tech platform.</p>
+          </div>
+          <div class="job-line"></div>
+          <div class="job-card">
+            <div class="job-date">03.2024 – 08.2026</div>
+            <h4>Associate Performance Marketing Manager / Channel Manager <span style="color:var(--text-muted); font-weight:500;"> - Traveloka (Thailand & Vietnam Market)</span></h4>
+            <ul>
+              <li><strong>Planning & Implementing:</strong> Developed and implemented omnichannel campaigns across platforms, such as Google, Facebook, TikTok, Coccoc, Programmatic, e-Magazine for full marketing funnels. Prepared monthly A&P for channel performance & sale campaigns (>$500k monthly).</li>
+              <li><strong>Optimizing & Reporting:</strong> Optimized and A/B tested performance campaigns across all ad channels. Proficiently used tracking & report tools, such as Tableau, Google Sheets, GA4, and Data Studio. Managed ROAS, tracked progress, and provided data-driven recommendations for improvement.</li>
+              <li><strong>Management & Leadership:</strong> Managed a team to implement planned marketing and growth activities, including the development of documentation. Coached 1-1 and prepared mid-year / yearly performance reviews.</li>
+              <li><strong>AI at Work:</strong> Leveraged Gemini & Claude for digital activities, including structuring strategy, performance deep-dives, script automation tasks, budget planning, weekly reporting, and deep market research.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="job-entry">
+          <div class="job-left">
+            <div class="logo-badge"><img src="freelance.jpg" alt="Freelance / Independent Consultant logo"></div>
+            <h3 class="company-name">Freelancer</h3>
+		<p class="company-sub">Independent Consultant</p>
+          </div>
+          <div class="job-line"></div>
+          <div class="job-card">
+            <div class="job-date">09.2023 – Present</div>
+            <h4>Business Marketing Supervisor / Digital Consultant</h4>
+            <ul>
+              <li>Overhauled marketing systems and optimized operational workflows for SMEs (case study: <strong>Stanhome.vn</strong> in dermocosmetics, <strong>TechJunior.vn</strong> & <strong>ChatEdu.vn</strong> in education).</li>
+              <li>Drove paid advertising performance, trainning internal teams, and spearheaded execution strategies across paid and organic channels while directing content initiatives for partners, publishers, and KOCs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="job-entry">
+          <div class="job-left">
+            <div class="logo-badge"><img src="skylink.jpg" alt="Skylink Group logo"></div>
+            <h3 class="company-name">Skylink Group</h3>
+            <p class="company-sub">Skylink Retail is a distributor of products manufactured from Korea and Japan, with categories such as cosmetics, functional foods, and ergonomic furniture.</p>
+          </div>
+          <div class="job-line"></div>
+          <div class="job-card">
+            <div class="job-date">01.2023 – 08.2023</div>
+            <h4>Performance Marketing Manager <span style="color:var(--text-muted); font-weight:500;">— Skylink Retail</span></h4>
+            <ul>
+              <li><strong>Planning & Executing:</strong> Developed and implemented omnichannel campaigns across platforms like Google, Facebook, Programmatic, Affiliates, and other platforms, generating 45% of the company's total digital activities revenue. Collaborated with stakeholder teams to develop digital plans with large budgets (&gt;$100k monthly), including proposing promotions, defining key messages, and ad materials.</li>
+              <li><strong>Optimizing & Reporting:</strong> Optimized and A/B tested performance campaigns across all ad channels based on historical data. Proficiently used tracking and reporting tools to accurately measure campaign effectiveness. Reported promptly on campaign performance, conversion rates, and online-generated sales. Managed ROI on digital spend, tracked progress, and provided data-driven recommendations for improvement.</li>
+              <li><strong>Management & Leadership:</strong> Hired, trained, coached, managed a team of 15 members to implement planned marketing and growth activities, including the development of documentation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 4 -->
+        <div class="job-entry">
+          <div class="job-left">
+            <div class="logo-badge"><img src="datbike.jpg" alt="Dat Bike Vietnam logo"></div>
+            <h3 class="company-name">Dat Bike Vietnam</h3>
+            <p class="company-sub">Dat Bike is a Vietnamese electric motorcycle manufacturing company, founded in 2019.</p>
+          </div>
+          <div class="job-line"></div>
+          <div class="job-card">
+            <div class="job-date">01.2022 – 12.2022</div>
+            <h4>Performance Marketing Lead</h4>
+            <ul>
+              <li><strong>Planning:</strong> Planned advertising campaigns on paid, earned, and owned platforms with a large budget (&gt;$40k monthly) to approach potential customers. Monitored ROAS &lt;15% with a given KPI of CPQL.</li>
+              <li><strong>Optimizing & Reporting:</strong> Measured, reported, analyzed, A/B tested, and optimized campaigns and ad creatives.</li>
+              <li><strong>Executing:</strong> Collab with stakeholders (programmatic agencies, creative agencies, digital agencies, AM of Meta, Google, TikTok & Zalo) as part of the overall digital roadmap. Collaborated with other departments to deliver effective marketing results and achieve optimal user conversion.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 5 -->
+        <div class="job-entry">
+          <div class="job-left">
+            <div class="logo-badge"><img src="TDCX.png" alt="TDCX Malaysia logo"></div>
+            <h3 class="company-name">TDCX Malaysia</h3>
+            <p class="company-sub">BPO of Google, providing strategic consulting and agent support for the Ads Project platform.</p>
+          </div>
+          <div class="job-line"></div>
+          <div class="job-card">
+            <div class="job-date">04.2019 – 01.2022</div>
+            <h4>Senior Digital Marketing Consultant</h4>
+            <ul>
+              <li><strong>Consulted high-spending segment (LCS) customers:</strong> on behalf of Google to consult clients/agency regarding any issues related to Google Ads, Google Shopping, and Google Merchant Center.</li>
+              <li>Utilized Google Analytics, Google Tag Manager, and Merchant Center (e-commerce) tools for setting up tags/events. Interpreted data and analyzed account performance using Google Analytics and Google Ads reports.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Job 6 -->
+        <div class="job-entry">
+          <div class="job-left">
+            <div class="logo-badge"><img src="abbino.jpg" alt="Abbino Fashion GmbH logo"></div>
+            <h3 class="company-name">Abbino Fashion GmbH</h3>
+            <p class="company-sub">Abbino is a start-up fashion company with a head office in München, Germany.</p>
+          </div>
+          <div class="job-line"></div>
+          <div class="job-card">
+            <div class="job-date">01.2017 – 07.2019</div>
+            <h4>Vietnam Marketing Team Lead</h4>
+            <ul>
+              <li><strong>Planning & Executing:</strong> Planned and built e-commerce tactics to drive up-sales on Amazon. Planned and executed organic growth strategies for the Amazon Affiliate business targeting the AU & US market.</li>
+              <li><strong>Management & Leadership:</strong> Managed a team of 7 members. Examined financial data/statements from Amazon reports to support the management team in planning and improving profit margins.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+
+      <h2 class="section-title">Education</h2>
+
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-date">2012 – 2015</div>
+          <h3>Banking University Ho Chi Minh City</h3>
+          <p>Bachelor of Marketing, Major in Business Administration</p>
+        </div>
+        <div class="edu-card">
+          <div class="edu-date">October 2021</div>
+          <h3>Tomorrow Marketers Academy</h3>
+          <p>Data Analysis for Decision Making — Rank: Good</p>
+        </div>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ===================== PORTFOLIO TAB ===================== -->
+  <section id="tab-portfolio" class="tab-panel hidden">
+
+    <div class="portfolio-intro">
+      <h1 class="portfolio-title">Showcase of Strategy & Impact</h1>
+    </div>
+
+    <!-- SECTION 1: PLANNING -->
+    <section class="portfolio-section">
+      <div class="section-head">
+        <h2 class="section-title">🎯 Planning</h2>
+        <div class="scroll-nav">
+          <button class="scroll-arrow" type="button" data-scroll-target="planning-row" data-dir="prev" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="scroll-arrow" type="button" data-scroll-target="planning-row" data-dir="next" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="scroll-row" id="planning-row">
+
+        <!-- Card 1: P&L budget planning -->
+        <div class="portfolio-card card-wide">
+          <h3 class="card-title">📊 P&L budget planning</h3>
+
+          <div class="entry">
+            <h4 class="entry-company">Traveloka</h4>
+            <p class="entry-context">Developed multiple scenarios for the full-funnel (Awareness &gt; Traffic &gt; Conversion), with a focus on web and mobile-web. Since 2025, led the SEM strategy - focusing on conversion funnels for the Thailand and Vietnam markets, which represents the highest spending contribution.</p>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-placeholder has-image"><img src="card 1- TVLK.png" alt="Traveloka P&L budget planning"></div>
+            </div>
+          </div>
+
+          <div class="entry">
+            <h4 class="entry-company">Datbike</h4>
+            <p class="entry-context">Managed full-funnel budgets (upper to bottom funnel), including digital budgets to support sales campaigns.</p>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-placeholder has-image"><img src="Card 1- Datbke.png" alt="Datbike P&L budget planning"></div>
+            </div>
+          </div>
+
+          <div class="entry">
+            <h4 class="entry-company">Stanhome</h4>
+            <p class="entry-context">Supported the BOD in building KPIs, calculating P&L, and maximizing ROAS per channel, extending beyond web focus to include e-commerce and market entry initiatives.</p>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-placeholder has-image"><img src="card 1 -standhome.png" alt="Stanhome P&L budget planning"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Market entry -->
+        <div class="portfolio-card card-wide">
+          <h3 class="card-title">🌍 Market entry</h3>
+
+          <div class="entry">
+            <h4 class="entry-company">Stanhome</h4>
+            <p class="entry-context">Provided strategic marketing direction and supported the BOD in preparing the market entry plan for a European-imported deodorant product. Result: Executed the full process, including market research, user demand analysis, competitor benchmarking, product insights, P&L modeling, and comprehensive marketing plans. Achieved 2x sales growth within two months; by 2026, the product exceeded 5k units sold on e-commerce platforms.</p>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-placeholder has-image"><img src="card 2 - market entry - Stanhome.png" alt="Stanhome market entry"></div>
+            </div>
+          </div>
+
+          <div class="entry">
+            <h4 class="entry-company">Chatedu</h4>
+            <p class="entry-context">Assisted the BOD in planning the launch of Chatedu - an education-sector product for the Vietnamese market. Result: Implemented a full-funnel strategy. After three months, daily website traffic averaged over 1k visits with a login rate exceeding 75%.</p>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-placeholder has-image"><img src="card 2 - market entry - Chatedu.png" alt="Chatedu market entry"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Sale campaign -->
+        <div class="portfolio-card card-wide">
+          <h3 class="card-title">📈 Sale campaign</h3>
+
+          <div class="entry">
+            <h4 class="entry-company">Datbike</h4>
+            <p class="entry-context">Led digital operations as a pioneer in lead generation, supporting online/offline sales programs. Key projects included launching the first fast-charging station, in-store test drives, and new product launches. Result: Maintained daily traffic and physical showroom visits at 70–100 customers/week. Maintained always-on campaign performance while optimizing for efficiency—achieving a 2x increase in CTR. Increased ROAS by 4x from March to May 2022. Managed ads spending and budget allocation for in-house digital activities at $50k/month.</p>
+            <a class="entry-link" href="https://theinvestor.vn/dat-bike-launches-vietnams-first-super-fast-electric-motorcycle-charging-station-d1561.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Reference article</a>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-placeholder has-image"><img src="Card 3 - Datbke.png" alt="Datbike sale campaign"></div>
+            </div>
+          </div>
+
+          <div class="entry">
+            <h4 class="entry-company">Skylink</h4>
+            <p class="entry-context">Managed cosmetics, healthcare, and ergonomic furniture categories, leading a team of 15 to maximize ROAS within a fixed budget. Result: With cosmetics & healthcare, we contributed &gt;45% of total GMV, approximately $500k in 4 months. With the ergonomic furniture, I optimized each touching point of the customer's journey - the ROAS increased 2x after 2 days applying the new strategy.</p>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-placeholder has-image"><img src="Card 3 - skylink.png" alt="Skylink sale campaign"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: AI in plan -->
+        <div class="portfolio-card card-wide">
+          <h3 class="card-title">🤖 AI in plan</h3>
+
+          <div class="entry">
+            <h4 class="entry-company">TVLK - AI forecast & estimation</h4>
+            <p class="entry-context">Integrated Gemini, Claude, and n8n into digital and marketing workflows to significantly improve efficiency and work quality—from automating reporting and marketing research to content creation.</p>
+            <button class="see-more-btn" type="button"><span class="btn-label">See more</span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="image-wrapper">
+              <div class="image-carousel">
+                <button class="img-nav img-prev" type="button" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="image-placeholder has-image slide-active"><img src="Card 4 - AI in plan - Traveloka 1.png" alt="AI in plan example 1"></div>
+                <div class="image-placeholder has-image"><img src="Card 4 - AI in plan - Traveloka 2.png" alt="AI in plan example 2"></div>
+                <button class="img-nav img-next" type="button" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: EXECUTION -->
+    <section class="portfolio-section">
+      <div class="section-head">
+        <h2 class="section-title">🚀 Execution</h2>
+        <div class="scroll-nav">
+          <button class="scroll-arrow" type="button" data-scroll-target="execution-row" data-dir="prev" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="scroll-arrow" type="button" data-scroll-target="execution-row" data-dir="next" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="scroll-row" id="execution-row">
+
+        <!-- Card 1: Project Lead -->
+        <div class="portfolio-card">
+          <h3 class="card-title">👑 Project Lead</h3>
+
+          <div class="entry-static">
+            <h4 class="entry-company">Datbike <span class="entry-role">— Fast Charging Station & In-Store Test Drive</span></h4>
+            <p class="entry-context">Fast charge station: Led the team for all activities, including PR, design, content angles, and digital execution. Managed end-to-end campaigns from ideation to stakeholder coordination and budget planning.</p>
+          </div>
+
+          <div class="entry-static">
+            <h4 class="entry-company">Traveloka <span class="entry-role">— SEM Channel Lead, Thailand & Vietnam</span></h4>
+            <p class="entry-context">Focused on SEM, from building complex campaign structures and conducting market research to understanding market culture and applying new platform initiatives (leveraging AI and data warehouses for optimization).</p>
+          </div>
+
+          <div class="entry-static">
+            <h4 class="entry-company">TechJunior <span class="entry-role">— Affiliate Content Direction</span></h4>
+            <p class="entry-context">Role: Established content strategy based on platform best practices, resulting in 4 out of 7 videos going viral, increasing traffic by over 20x during the period.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: Key Achievements & Growth -->
+        <div class="portfolio-card card-xwide">
+          <h3 class="card-title">🏆 Key Achievements & Growth</h3>
+
+          <div class="entry-static">
+            <h4 class="entry-company">TDCX achievement</h4>
+            <p class="entry-context">Employee of the Month & Quarter — Dec 2019, Q1 2020, June 2020, Oct 2020. Recognized as a top consultant with high client satisfaction scores for growth activities on Google Ads. The Rising Star (Olympus Team) — Feb 2021. Awarded for advising multiple Large Spending Segment (LCS) enterprises to achieve exceptional results.</p>
+          </div>
+
+          <div class="entry-static">
+            <h4 class="entry-company">Traveloka</h4>
+            <p class="entry-context">Exceeded 2024 targets; reached 120% of 2025 targets. Specifically, SEM spending and ROAS saw a 45% growth in Vietnam and 35% in Thailand (YoY).</p>
+          </div>
+
+          <div class="entry-static">
+            <h4 class="entry-company">Skylink</h4>
+            <p class="entry-context">Generated approximately $500k USD GMV in 4 months (Cosmetics & Healthcare); achieved a 2x ROAS increase within 48 hours of new strategy implementation (Ergonomic Furniture).</p>
+          </div>
+
+          <div class="entry-static">
+            <h4 class="entry-company">Datbike</h4>
+            <p class="entry-context">Maintained showroom foot traffic at 70–100/week; increased CTR by 2x; increased ROAS by 4x (Mar–May 2022).</p>
+          </div>
+
+          <div class="entry-static">
+            <h4 class="entry-company">TechJunior</h4>
+            <p class="entry-context">Drove traffic growth from &lt;100 to &gt;1k daily within 3 months; achieved a 70% CVR from traffic to lead (new account creation).</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </section>
+
+</main>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+</div>
+
+<script>
+  (function(){
+    var tabButtons = document.querySelectorAll('.tab-btn');
+    var panels = {
+      about: document.getElementById('tab-about'),
+      portfolio: document.getElementById('tab-portfolio')
+    };
+
+    function activateTab(target){
+      tabButtons.forEach(function(btn){
+        var isActive = btn.getAttribute('data-tab') === target;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive);
+      });
+
+      Object.keys(panels).forEach(function(key){
+        var panel = panels[key];
+        if(key === target){
+          panel.classList.remove('hidden');
+          panel.classList.remove('fade-in');
+          // restart animation
+          void panel.offsetWidth;
+          panel.classList.add('fade-in');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    tabButtons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        activateTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    // Portfolio "See more" accordion toggle
+    document.querySelectorAll('.see-more-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var wrapper = btn.nextElementSibling;
+        if(!wrapper || !wrapper.classList.contains('image-wrapper')) return;
+
+        var isOpen = wrapper.classList.toggle('show-image');
+        btn.classList.toggle('active', isOpen);
+
+        var label = btn.querySelector('.btn-label');
+        if(label){ label.textContent = isOpen ? 'See less' : 'See more'; }
+      });
+    });
+
+    // Horizontal scroll-row navigation arrows
+    document.querySelectorAll('.scroll-arrow').forEach(function(arrow){
+      arrow.addEventListener('click', function(){
+        var row = document.getElementById(arrow.getAttribute('data-scroll-target'));
+        if(!row) return;
+        var amount = row.clientWidth * 0.85;
+        row.scrollBy({ left: arrow.getAttribute('data-dir') === 'prev' ? -amount : amount, behavior: 'smooth' });
+      });
+    });
+
+    function refreshScrollArrows(row){
+      var arrows = document.querySelectorAll('.scroll-arrow[data-scroll-target="' + row.id + '"]');
+      var prevBtn, nextBtn;
+      arrows.forEach(function(a){
+        if(a.getAttribute('data-dir') === 'prev'){ prevBtn = a; } else { nextBtn = a; }
+      });
+      var maxScroll = row.scrollWidth - row.clientWidth;
+      if(prevBtn){ prevBtn.disabled = row.scrollLeft <= 4; }
+      if(nextBtn){ nextBtn.disabled = row.scrollLeft >= maxScroll - 4; }
+    }
+
+    document.querySelectorAll('.scroll-row').forEach(function(row){
+      refreshScrollArrows(row);
+      row.addEventListener('scroll', function(){ refreshScrollArrows(row); });
+      window.addEventListener('resize', function(){ refreshScrollArrows(row); });
+    });
+
+    // Multi-image carousel navigation (prev/next inside a "see more" panel)
+    document.querySelectorAll('.img-nav').forEach(function(navBtn){
+      navBtn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var carousel = navBtn.closest('.image-carousel');
+        if(!carousel) return;
+        var slides = Array.prototype.slice.call(carousel.querySelectorAll('.image-placeholder'));
+        var activeIndex = slides.findIndex(function(s){ return s.classList.contains('slide-active'); });
+        if(activeIndex === -1) return;
+        var nextIndex;
+        if(navBtn.classList.contains('img-next')){
+          nextIndex = (activeIndex + 1) % slides.length;
+        } else {
+          nextIndex = (activeIndex - 1 + slides.length) % slides.length;
+        }
+        slides[activeIndex].classList.remove('slide-active');
+        slides[nextIndex].classList.add('slide-active');
+      });
+    });
+
+    // Lightbox: click any portfolio image to enlarge
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lightboxClose = document.getElementById('lightboxClose');
+
+    function openLightbox(src, alt){
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightbox.classList.add('open');
+    }
+
+    function closeLightbox(){
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    document.querySelectorAll('.image-placeholder.has-image img').forEach(function(img){
+      img.addEventListener('click', function(e){
+        e.stopPropagation();
+        openLightbox(img.getAttribute('src'), img.getAttribute('alt'));
+      });
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e){
+      if(e.target === lightbox){ closeLightbox(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ closeLightbox(); }
+    });
+  })();
+</script>
+
+</body>
+</html>
